@@ -283,7 +283,6 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);l
 <div class="track" id="track">
   <div class="stage" id="stage">
     <video id="film" poster="poster_b.jpg" muted playsinline preload="none"></video>
-    <span class="cutpill" id="cutpill">Cut B</span>
     <div class="loading" id="loading">Loading the block…</div>
     <div class="vignette"></div>
     <div class="card" id="card" aria-live="polite"><span class="eyebrow" id="c-e"></span><h2 id="c-h"></h2><p id="c-p"></p></div>
@@ -331,17 +330,6 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);l
   <p class="paperlink"><a href="https://claude.ai/artifact/6iPU4BUYwQNYubFtBYaZDm" target="_blank" rel="noopener">Read the WYN white paper (Issue 01) &rarr;</a></p>
   <span class="eyebrow">What you just scrolled</span>
   <p>Two cuts of the same walk, each five generated shots stitched into one 54-second take at 1080p (shown here at 720p so it scrubs smoothly). Both follow the same camera path, so the site can swap one for the other without changing anything else. Final narration, shop copy and the real checkout overlay will replace these placeholders.</p>
-</section>
-
-<section class="intro" id="intro">
-  <span class="eyebrow">WYN · scroll prototype</span>
-  <h1>Prototype notes</h1>
-  <p>The page opens on the TV and waits for a click. A dramatized field report plays as a breaking-news broadcast, the trailer follows, then it hands straight into the block walk, where scrolling moves the camera past each shop and into Morning Cut Barbers. Shop text and the receipt are placeholders. Switch the cut below to compare the two renders.</p>
-  <div class="cuts" role="group" aria-label="Which cut to play">
-    <span class="eyebrow">Cut</span>
-    <button type="button" id="cut-a" data-cut="a" aria-pressed="false">A · first render</button>
-    <button type="button" id="cut-b" data-cut="b" aria-pressed="true">B · West Philly neighbors</button>
-  </div>
 </section>
 
 <script>
@@ -508,7 +496,7 @@ window.WYN_SUFFIX=((window.matchMedia&&matchMedia("(max-width: 820px)").matches)
   requestAnimationFrame(frame);
   // Cut switcher: both cuts share the same camera path and timing, so the playhead carries over.
   var pill=document.getElementById('cutpill'), armed=false, curCut='b';
-  function markCut(c){ v.poster='poster_'+c+'.jpg'; pill.textContent='Cut '+c.toUpperCase(); ['a','b'].forEach(function(k){ document.getElementById('cut-'+k).setAttribute('aria-pressed',String(k===c)); }); try{ localStorage.setItem('wyn-cut',c); }catch(e){} }
+  function markCut(c){ v.poster='poster_'+c+'.jpg'; if(pill) pill.textContent='Cut '+c.toUpperCase(); ['a','b'].forEach(function(k){ var el=document.getElementById('cut-'+k); if(el) el.setAttribute('aria-pressed',String(k===c)); }); }
   function setCut(c){
     var src='block_'+c+window.WYN_SUFFIX+'.mp4'; curCut=c; markCut(c);
     if(!armed || v.dataset.file===src) return;
@@ -517,9 +505,7 @@ window.WYN_SUFFIX=((window.matchMedia&&matchMedia("(max-width: 820px)").matches)
   }
   card.addEventListener('click',function(){ if(shown&&shown.vo&&window.WYN_vo&&gstate!=='talk'){ window.WYN_vo(shown.vo); voOwner=STOPS.indexOf(shown); } });
   window.WYN_voReset=function(){ voDone={}; voOwner=null; gi=0; gstate='free'; floorP=0; window.WYN_inBlock=false; showNext(false); };
-  ['a','b'].forEach(function(k){ document.getElementById('cut-'+k).addEventListener('click',function(){ setCut(k); }); });
-  var saved=null; try{ saved=localStorage.getItem('wyn-cut'); }catch(e){}
-  if(saved==='a') setCut('a');
+  // public site: always cut B (the prototype's A/B switch is removed)
   function arm(){ if(armed) return; armed=true; var f='block_'+curCut+window.WYN_SUFFIX+'.mp4'; v.dataset.file=f; window.WYN_blob(f,function(u){ v.preload='auto'; v.setAttribute('src',u); v.load(); }); }
   window.WYN_armBlock=arm;
   if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ arm(); io.disconnect(); } },{rootMargin:'0px'}); io.observe(track); } else arm();

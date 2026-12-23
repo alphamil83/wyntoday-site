@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>WYN 52nd Street Scroll</title>
@@ -239,6 +240,14 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);l
 .navlist a:hover,.navlist a[aria-current="true"]{background:rgba(224,176,74,.14)}
 .navlist a[aria-current="true"]{box-shadow:inset 2px 0 0 var(--gold)}
 @media (prefers-reduced-motion:reduce){.navbtn{transition:none}}
+/* English / Español switch: top of the menu and bottom of the page */
+.langrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 10px 12px;margin-bottom:4px;border-bottom:1px solid rgba(224,176,74,.22)}
+.langlabel{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,237,224,.55)}
+.langsw{display:inline-flex;padding:3px;border:1px solid rgba(224,176,74,.45);border-radius:99px;background:rgba(12,10,8,.5)}
+.langsw button{font:inherit;font-size:.82rem;font-weight:600;min-height:34px;padding:0 14px;border:0;border-radius:99px;background:transparent;color:var(--paper);cursor:pointer}
+.langsw button[aria-pressed="true"]{background:var(--gold);color:#16120c}
+.langsw button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.langfoot{margin-top:28px}
 
 /* ---------- Join the list (lead capture) */
 .join{background:#0d0b09;border-top:1px solid var(--line);padding:clamp(56px,10vh,96px) max(20px,env(safe-area-inset-left,0px))}
@@ -275,74 +284,75 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);l
 .join .done p{color:rgba(244,237,224,.72);margin:0}
 </style>
 
-<nav class="sitenav" id="sitenav" aria-label="Sections">
-  <button type="button" class="navbtn up" id="nav-top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-  <button type="button" class="navbtn" id="nav-menu" aria-label="Sections menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="sitenav" id="sitenav" aria-label="Sections" data-i18n-attr="aria-label:sections">
+  <button type="button" class="navbtn up" id="nav-top" aria-label="Back to top" data-i18n-attr="aria-label:top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <button type="button" class="navbtn" id="nav-menu" aria-label="Sections menu" data-i18n-attr="aria-label:menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <ul class="navlist" id="nav-list" hidden>
-    <li><a href="#hero" data-jump="top">Top<small>The TV and the trailer</small></a></li>
-    <li><a href="#track" data-jump="block">52nd Street<small>The walk past the shops</small></a></li>
-    <li><a href="#talk" data-jump="talk">Talk to WYN<small>Ask your questions out loud</small></a></li>
-    <li><a href="#join" data-jump="join">Join the list<small>Get WYN launch news</small></a></li>
-    <li><a href="https://www.wyntoday.com/whitepaper" target="_blank" rel="noopener">Read the white paper<small>WYN Issue 01 (PDF), opens in a new tab</small></a></li>
+    <li class="langrow"><span class="langlabel" aria-hidden="true">Idioma · Language</span><span class="langsw" role="group" aria-label="Language" data-i18n-attr="aria-label:lang"><button type="button" data-setlang="en" lang="en" aria-pressed="true">English</button><button type="button" data-setlang="es" lang="es" aria-pressed="false">Español</button></span></li>
+    <li><a href="#hero" data-jump="top" data-i18n="nav.top">Top<small>The TV and the trailer</small></a></li>
+    <li><a href="#track" data-jump="block" data-i18n="nav.block">52nd Street<small>The walk past the shops</small></a></li>
+    <li><a href="#talk" data-jump="talk" data-i18n="nav.talk">Talk to WYN<small>Ask your questions out loud</small></a></li>
+    <li><a href="#join" data-jump="join" data-i18n="nav.join">Join the list<small>Get WYN launch news</small></a></li>
+    <li><a href="https://www.wyntoday.com/whitepaper" target="_blank" rel="noopener" data-i18n="nav.paper">Read the white paper<small>WYN Issue 01 (PDF), opens in a new tab</small></a></li>
   </ul>
 </nav>
-<section class="hero" id="hero" aria-label="WYN trailer">
+<section class="hero" id="hero" aria-label="WYN trailer" data-i18n-attr="aria-label:hero">
   <div class="tvwrap" id="tvwrap">
-    <img src="tv.jpg" srcset="tv_m.jpg 1280w, tv.jpg 2176w" sizes="(max-width: 820px) 200vw, 100vw" alt="A 1970s console television in a dark living room">
+    <img src="tv.jpg" srcset="tv_m.jpg 1280w, tv.jpg 2176w" sizes="(max-width: 820px) 200vw, 100vw" alt="A 1970s console television in a dark living room" data-i18n-attr="alt:tv">
     <div class="screen" id="screen">
       <canvas id="snow" width="240" height="180" aria-hidden="true"></canvas>
       <video id="trailer" muted playsinline preload="none"></video>
       <div class="flash"></div>
       <div class="news" aria-hidden="true">
         <div class="news-bg"></div>
-        <div class="bug"><i></i>LIVE<span>PHILADELPHIA</span></div>
-        <div class="drama">Dramatization</div>
+        <div class="bug" data-i18n="news.bug"><i></i>LIVE<span>PHILADELPHIA</span></div>
+        <div class="drama" data-i18n="news.drama">Dramatization</div>
         <div class="third">
-          <div class="flag">BREAKING NEWS</div>
-          <div class="head">Neighbors say local money is staying local</div>
-          <div class="sub">Shop owners report regulars returning across Philadelphia neighborhoods</div>
+          <div class="flag" data-i18n="news.flag">BREAKING NEWS</div>
+          <div class="head" data-i18n="news.head">Neighbors say local money is staying local</div>
+          <div class="sub" data-i18n="news.sub">Shop owners report regulars returning across Philadelphia neighborhoods</div>
         </div>
-        <div class="ticker"><div class="tape"><span>CORNER MARKETS <b>&#9650; regulars returning</b></span><span>BARBERSHOPS <b>&#9650; chairs full by noon</b></span><span>CARRYOUTS <b>&#9650; lunch rush up</b></span><span>BEAUTY SUPPLY <b>&#9650; restocks steady</b></span><span>PHONE REPAIR <b>&#9650; walk-ins up</b></span><span>THE EL <b>on time</b></span><span>WEATHER <b>54&deg; clear</b></span><span>WHAT IS THE WYN? <b>&#9650;</b></span><span>CORNER MARKETS <b>&#9650; regulars returning</b></span><span>BARBERSHOPS <b>&#9650; chairs full by noon</b></span><span>CARRYOUTS <b>&#9650; lunch rush up</b></span><span>BEAUTY SUPPLY <b>&#9650; restocks steady</b></span><span>PHONE REPAIR <b>&#9650; walk-ins up</b></span><span>THE EL <b>on time</b></span><span>WEATHER <b>54&deg; clear</b></span><span>WHAT IS THE WYN? <b>&#9650;</b></span></div></div>
+        <div class="ticker"><div class="tape" data-i18n="news.tape"><span>CORNER MARKETS <b>&#9650; regulars returning</b></span><span>BARBERSHOPS <b>&#9650; chairs full by noon</b></span><span>CARRYOUTS <b>&#9650; lunch rush up</b></span><span>BEAUTY SUPPLY <b>&#9650; restocks steady</b></span><span>PHONE REPAIR <b>&#9650; walk-ins up</b></span><span>THE EL <b>on time</b></span><span>WEATHER <b>54&deg; clear</b></span><span>WHAT IS THE WYN? <b>&#9650;</b></span><span>CORNER MARKETS <b>&#9650; regulars returning</b></span><span>BARBERSHOPS <b>&#9650; chairs full by noon</b></span><span>CARRYOUTS <b>&#9650; lunch rush up</b></span><span>BEAUTY SUPPLY <b>&#9650; restocks steady</b></span><span>PHONE REPAIR <b>&#9650; walk-ins up</b></span><span>THE EL <b>on time</b></span><span>WEATHER <b>54&deg; clear</b></span><span>WHAT IS THE WYN? <b>&#9650;</b></span></div></div>
       </div>
-      <button type="button" class="start" id="start" aria-label="Click to start the WYN trailer"><span class="ring" aria-hidden="true"></span><span class="label">Click to start</span></button>
+      <button type="button" class="start" id="start" aria-label="Click to start the WYN trailer" data-i18n-attr="aria-label:start"><span class="ring" aria-hidden="true"></span><span class="label" data-i18n="start.label">Click to start</span></button>
     </div>
   </div>
   <div class="hud">
     <button type="button" id="sound" aria-pressed="true">Sound off</button>
-    <button type="button" id="replay">Replay</button>
-    <button type="button" id="skip">Skip</button>
+    <button type="button" id="replay" data-i18n="hud.replay">Replay</button>
+    <button type="button" id="skip" data-i18n="hud.skip">Skip</button>
   </div>
 </section>
 
 <div class="track" id="track">
   <div class="stage" id="stage">
     <video id="film" poster="poster_b.jpg" muted playsinline preload="none"></video>
-    <div class="loading" id="loading">Loading the block…</div>
+    <div class="loading" id="loading" data-i18n="loading">Loading the block…</div>
     <div class="vignette"></div>
     <div class="card" id="card" aria-live="polite"><span class="eyebrow" id="c-e"></span><h2 id="c-h"></h2><p id="c-p"></p></div>
     <div class="receipt" id="receipt" aria-hidden="true">
       <h3>MORNING CUT BARBERS</h3>
-      <div class="r"><span>Haircut</span><span>$40.00</span></div>
-      <div class="r"><span>Paid with demo WYN</span><span>−$10.00</span></div>
-      <div class="r t"><span>You pay</span><span>$30.00</span></div>
-      <span class="stamp">Illustrative · no payment</span>
+      <div class="r" data-i18n="receipt.cut"><span>Haircut</span><span>$40.00</span></div>
+      <div class="r" data-i18n="receipt.paid"><span>Paid with demo WYN</span><span>−$10.00</span></div>
+      <div class="r t" data-i18n="receipt.total"><span>You pay</span><span>$30.00</span></div>
+      <span class="stamp" data-i18n="receipt.stamp">Illustrative · no payment</span>
     </div>
-    <nav class="rail" id="rail" aria-label="Stops on the walk"></nav>
-    <div class="brandcard" id="brandcard" aria-hidden="true"><img class="lockup" src="wyn-lockup-white.png" alt="WYN" width="1800" height="343" decoding="async"><p class="tagline">WYN today, <em>don&rsquo;t lose tomorrow.</em></p><div class="go"><span class="mouse"><i></i></span><span class="chev"><b></b><b></b></span><span>Scroll</span></div></div>
-    <button type="button" class="next" id="next"><span>Click or scroll</span><span class="chev" aria-hidden="true"><b></b><b></b></span></button>
-    <div class="cue" id="cue" aria-hidden="true"><span class="line"><i></i></span><span class="word">Scroll</span></div>
+    <nav class="rail" id="rail" aria-label="Stops on the walk" data-i18n-attr="aria-label:rail"></nav>
+    <div class="brandcard" id="brandcard" aria-hidden="true"><img class="lockup" src="wyn-lockup-white.png" alt="WYN" width="1800" height="343" decoding="async"><p class="tagline" data-i18n="tagline">WYN today, <em>don&rsquo;t lose tomorrow.</em></p><div class="go"><span class="mouse"><i></i></span><span class="chev"><b></b><b></b></span><span data-i18n="scroll">Scroll</span></div></div>
+    <button type="button" class="next" id="next"><span data-i18n="next">Click or scroll</span><span class="chev" aria-hidden="true"><b></b><b></b></span></button>
+    <div class="cue" id="cue" aria-hidden="true"><span class="line"><i></i></span><span class="word" data-i18n="scroll">Scroll</span></div>
     <div class="bar" id="bar"></div>
   </div>
 </div>
 
 <section class="talk" id="talk" data-state="idle" aria-labelledby="talk-h">
   <img class="lock" src="wyn-lockup-white.png" alt="" width="1800" height="343" loading="lazy" decoding="async">
-  <h2 id="talk-h">Still have questions? <em>Just ask.</em></h2>
-  <p class="lede">Talk it through out loud with WYN: how it works, who takes it, and what it means for your block.</p>
+  <h2 id="talk-h" data-i18n="talk.h">Still have questions? <em>Just ask.</em></h2>
+  <p class="lede" data-i18n="talk.lede">Talk it through out loud with WYN: how it works, who takes it, and what it means for your block.</p>
   <div class="tbox">
     <div class="orbwrap" id="talk-orbwrap">
-      <span class="tap" aria-hidden="true">Tap</span>
-      <button type="button" class="orb" id="talk-go" aria-describedby="talk-status"><span class="wmark" aria-hidden="true"></span><span class="sr">Talk to WYN</span></button>
+      <span class="tap" aria-hidden="true" data-i18n="talk.tap">Tap</span>
+      <button type="button" class="orb" id="talk-go" aria-describedby="talk-status"><span class="wmark" aria-hidden="true"></span><span class="sr" data-i18n="talk.sr">Talk to WYN</span></button>
       <span class="cta" id="talk-cta">Talk to WYN</span>
     </div>
     <div class="ask" id="talk-ask" role="dialog" aria-labelledby="talk-ask-h" hidden>
@@ -353,53 +363,56 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);l
     </div>
     <p class="status" id="talk-status" aria-live="polite"></p>
     <p class="said" id="talk-said" aria-live="polite"></p>
-    <div class="ctrl" id="talk-ctrl" hidden><button type="button" class="btn ghost" id="talk-mute" aria-pressed="false">Mute</button><button type="button" class="btn ghost" id="talk-end">End conversation</button></div>
+    <div class="ctrl" id="talk-ctrl" hidden><button type="button" class="btn ghost" id="talk-mute" aria-pressed="false">Mute</button><button type="button" class="btn ghost" id="talk-end" data-i18n="talk.end">End conversation</button></div>
   </div>
-  <p class="paper">Want the full picture first? <a class="btn ghost" href="https://www.wyntoday.com/whitepaper" target="_blank" rel="noopener">Read the white paper</a></p>
-  <p class="fine">Uses your microphone only while you talk. You can end the conversation any time.</p>
+  <p class="paper" data-i18n="talk.paper">Want the full picture first? <a class="btn ghost" href="https://www.wyntoday.com/whitepaper" target="_blank" rel="noopener">Read the white paper</a></p>
+  <p class="fine" data-i18n="talk.fine">Uses your microphone only while you talk. You can end the conversation any time.</p>
 </section>
 
 <section class="join" id="join" aria-labelledby="join-h">
   <div class="in">
-    <span class="eyebrow">Stay in the loop</span>
-    <h2 id="join-h">Be first on the block <em>when WYN goes live.</em></h2>
-    <p class="lede">Leave your details and we'll reach out about launch news, the first shops on 52nd Street, and ways to get involved.</p>
+    <span class="eyebrow" data-i18n="join.eyebrow">Stay in the loop</span>
+    <h2 id="join-h" data-i18n="join.h">Be first on the block <em>when WYN goes live.</em></h2>
+    <p class="lede" data-i18n="join.lede">Leave your details and we'll reach out about launch news, the first shops on 52nd Street, and ways to get involved.</p>
     <form id="join-form" novalidate>
       <div class="two">
-        <label>Name<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
-        <label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
+        <label><span data-i18n="join.name">Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label><span data-i18n="join.email">Email</span><input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
       </div>
-      <label>Phone <small>(optional)</small><input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="30"></label>
+      <label><span data-i18n="join.phone">Phone <small>(optional)</small></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="30"></label>
       <!-- Optional "I'm a..." choice: delete this fieldset to drop it; the form still works. -->
       <fieldset>
-        <legend>I'm a&hellip; <small>(optional)</small></legend>
+        <legend data-i18n="join.role">I'm a&hellip; <small>(optional)</small></legend>
         <div class="chips">
-          <label><input type="radio" name="role" value="Neighbor"><span>Neighbor</span></label>
-          <label><input type="radio" name="role" value="Shop owner"><span>Shop owner</span></label>
-          <label><input type="radio" name="role" value="Sponsor or partner"><span>Sponsor or partner</span></label>
+          <label><input type="radio" name="role" value="Neighbor"><span data-i18n="join.neighbor">Neighbor</span></label>
+          <label><input type="radio" name="role" value="Shop owner"><span data-i18n="join.owner">Shop owner</span></label>
+          <label><input type="radio" name="role" value="Sponsor or partner"><span data-i18n="join.sponsor">Sponsor or partner</span></label>
         </div>
       </fieldset>
       <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      <p class="consent">By signing up you agree that WYN Today can contact you by email, or by phone or text if you add a number, about WYN news and ways to get involved. No spam, and you can opt out any time.</p>
-      <button type="submit" id="join-go">Join the list</button>
+      <p class="consent" data-i18n="join.consent">By signing up you agree that WYN Today can contact you by email, or by phone or text if you add a number, about WYN news and ways to get involved. No spam, and you can opt out any time.</p>
+      <button type="submit" id="join-go" data-i18n="join.go">Join the list</button>
       <p class="msg" id="join-msg" role="status" aria-live="polite"></p>
     </form>
-    <div class="done" id="join-done" hidden tabindex="-1"><h3>You're on the list.</h3><p>Thanks for signing up. We'll be in touch.</p></div>
+    <div class="done" id="join-done" hidden tabindex="-1" data-i18n="join.done"><h3>You're on the list.</h3><p>Thanks for signing up. We'll be in touch.</p></div>
   </div>
 </section>
 
 <section class="outro">
-  <div class="signoff"><span class="brand"><img src="wyn-w-white.png" alt=""><img src="wyn-wordmark-white.png" alt="WYN"></span><span class="tag">WYN today, <em>don't lose tomorrow.</em></span></div>
-  <p class="paperlink"><a href="https://www.wyntoday.com/whitepaper" target="_blank" rel="noopener">Read the WYN white paper (Issue 01) &rarr;</a></p>
-  <span class="eyebrow">What you just scrolled</span>
-  <p>Two cuts of the same walk, each five generated shots stitched into one 54-second take at 1080p (shown here at 720p so it scrubs smoothly). Both follow the same camera path, so the site can swap one for the other without changing anything else. Final narration, shop copy and the real checkout overlay will replace these placeholders.</p>
+  <div class="signoff"><span class="brand"><img src="wyn-w-white.png" alt=""><img src="wyn-wordmark-white.png" alt="WYN"></span><span class="tag" data-i18n="tagline">WYN today, <em>don't lose tomorrow.</em></span></div>
+  <p class="paperlink"><a data-i18n="outro.paper" href="https://www.wyntoday.com/whitepaper" target="_blank" rel="noopener">Read the WYN white paper (Issue 01) &rarr;</a></p>
+  <span class="eyebrow" data-i18n="outro.eyebrow">What you just scrolled</span>
+  <p data-i18n="outro.p">Two cuts of the same walk, each five generated shots stitched into one 54-second take at 1080p (shown here at 720p so it scrubs smoothly). Both follow the same camera path, so the site can swap one for the other without changing anything else. Final narration, shop copy and the real checkout overlay will replace these placeholders.</p>
+  <div class="langfoot"><span class="langsw" role="group" aria-label="Language" data-i18n-attr="aria-label:lang"><button type="button" data-setlang="en" lang="en" aria-pressed="true">English</button><button type="button" data-setlang="es" lang="es" aria-pressed="false">Español</button></span></div>
 </section>
 
+<script src="lang.js" charset="utf-8"></script>
 <script>
 // Phones and data-saver get lighter 480p files; videos load as whole files so they play and seek without byte-range support.
 window.WYN_blob=function(url,cb){ fetch(url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ cb(URL.createObjectURL(b)); }).catch(function(){ cb(url); }); };
 window.WYN_SUFFIX=((window.matchMedia&&matchMedia("(max-width: 820px)").matches)||(navigator.connection&&navigator.connection.saveData))?"_m":"";
 (function(){
+  var T=window.WYN_t||function(s){ return s; };
   // Video beats: [start, end] seconds of the clip each scroll segment covers. "hold" segments barely move the video so the camera rests.
   var STOPS=[
     {t0:0,   t1:8.2, w:1.4},
@@ -532,12 +545,13 @@ window.WYN_SUFFIX=((window.matchMedia&&matchMedia("(max-width: 820px)").matches)
   function prime(){ if(v.dataset.primed||!v.getAttribute('src')) return; v.dataset.primed='1'; try{ var pr=v.play(); if(pr&&pr.then) pr.then(function(){ v.pause(); }).catch(function(){}); else v.pause(); }catch(e){} }
   window.WYN_primeBlock=prime;
   v.addEventListener('loadeddata',function(){ ready=true; document.getElementById('loading').hidden=true; if(window.WYN_inBlock) prime(); });
-  v.addEventListener('error',function(){ document.getElementById('loading').textContent='The video could not load.'; });
+  v.addEventListener('error',function(){ var l=document.getElementById('loading'); delete l.dataset.i18n; l.dataset.err='1'; l.textContent=T('The video could not load.'); });
+  window.addEventListener('wyn:lang',function(){ var l=document.getElementById('loading'); if(l.dataset.err) l.textContent=T('The video could not load.'); shown=undefined; });
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(s){
     if(s===shown) return; shown=s;
-    if(s&&s.h){ ce.textContent=s.e; ch.textContent=s.h; cp.textContent=s.p; card.classList.add('on'); } else card.classList.remove('on');
-    card.classList.toggle('vo',!!(s&&s.vo)); card.title=(s&&s.vo)?'Tap to hear this stop again':'';
+    if(s&&s.h){ ce.textContent=T(s.e); ch.textContent=s.h; cp.textContent=T(s.p); card.classList.add('on'); } else card.classList.remove('on');
+    card.classList.toggle('vo',!!(s&&s.vo)); card.title=(s&&s.vo)?T('Tap to hear this stop again'):'';
     receipt.classList.toggle('on',!!(s&&s.receipt));
     named.forEach(function(n){ n.btn.classList.toggle('on',n===s); });
   }
@@ -671,7 +685,8 @@ window.WYN_SUFFIX=((window.matchMedia&&matchMedia("(max-width: 820px)").matches)
     try{ vid.currentTime=0; }catch(e){}
   }
   var snd=document.getElementById('sound');
-  function setSound(on){ soundOn=on; if(master) master.gain.value=on?1:0; snd.setAttribute('aria-pressed',String(on)); snd.textContent=on?'Sound off':'Sound on'; }
+  function setSound(on){ soundOn=on; if(master) master.gain.value=on?1:0; snd.setAttribute('aria-pressed',String(on)); snd.textContent=(window.WYN_t||String)(on?'Sound off':'Sound on'); }
+  window.addEventListener('wyn:lang',function(){ setSound(soundOn); });
   function startTrailer(){ hero.classList.add('playing'); var go=function(){ vid.play().then(function(){ playing.trl=null; play('trl',vid.currentTime); if(playing.trl) playing.trl.vol=.7; if(playing.trl&&playing.trl.g) playing.trl.g.gain.value=.7; timers.push(setTimeout(function(){ if(!vid.paused) window.WYN_vo('01'); },Math.max(0,1000-vid.currentTime*1000))); voLoad(['03','04','05','06','07','08','09']); }).catch(function(){}); }; if(vid.readyState>=2) go(); else vid.addEventListener('canplay',go,{once:true}); }
   function run(){
     unlockAudio();                                   // must happen inside the tap
@@ -740,19 +755,21 @@ window.WYN_AGENT = window.WYN_AGENT || { agentId: 'agent_5601m9bbfe9be028690hkqj
   var sec=document.getElementById('talk'), go=$('go'), cta=$('cta'), status=$('status'), said=$('said'),
       ask=$('ask'), askH=$('ask-h'), askP=$('ask-p'), allow=$('allow'), cancel=$('cancel'), ctrl=$('ctrl'), mute=$('mute'), end=$('end');
   var convo=null, raf=0, busy=false, muted=false;
-  var ASK_P=askP.innerHTML;
+  var T=window.WYN_t||function(s){ return s; };
+  var ASK_P='WYN needs to hear you to answer. Your browser will ask next: choose <b>Allow</b>.', lastMsg='';
   function set(state,msg){
-    sec.dataset.state=state; status.textContent=msg||'';
+    sec.dataset.state=state; lastMsg=msg||''; status.textContent=T(lastMsg);
     ask.hidden=!(state==='ask'||state==='blocked');
     ctrl.hidden=!(state==='connecting'||state==='listening'||state==='speaking');
-    cta.textContent = state==='idle' ? 'Talk to WYN' : state==='connecting' ? 'One moment' : state==='speaking' ? 'WYN is talking' : state==='listening' ? 'Your turn' : '';
+    cta.textContent = T(state==='idle' ? 'Talk to WYN' : state==='connecting' ? 'One moment' : state==='speaking' ? 'WYN is talking' : state==='listening' ? 'Your turn' : '');
   }
   var mode='';
-  function panel(kind){ mode=kind;
-    if(kind==='ask'){ askH.textContent='Turn on your microphone'; askP.innerHTML=ASK_P; allow.textContent='Enable microphone'; allow.hidden=false; cancel.textContent='Not now'; set('ask'); }
-    else if(kind==='denied'){ askH.textContent='Microphone is off'; askP.textContent='Your browser blocked the mic for this site. Tap the lock or settings icon next to the web address, set Microphone to Allow, then try again.'; allow.textContent='Try again'; allow.hidden=false; cancel.textContent='Close'; set('blocked'); }
-    else if(kind==='preview'){ askH.textContent='Talk to WYN in a new tab'; askP.textContent='This preview window can’t use your microphone. Open WYN’s voice in its own tab and talk there; you can come back here after.'; allow.textContent='Open voice in a new tab'; allow.hidden=false; cancel.textContent='Not now'; set('blocked'); }
-    else if(kind==='nomic'){ askH.textContent='No microphone found'; askP.textContent='Plug in or turn on a microphone, then try again.'; allow.textContent='Try again'; allow.hidden=false; cancel.textContent='Close'; set('blocked'); }
+  function panel(kind,quiet){ mode=kind;
+    if(kind==='ask'){ askH.textContent=T('Turn on your microphone'); askP.innerHTML=T(ASK_P); allow.textContent=T('Enable microphone'); allow.hidden=false; cancel.textContent=T('Not now'); set('ask'); }
+    else if(kind==='denied'){ askH.textContent=T('Microphone is off'); askP.textContent=T('Your browser blocked the mic for this site. Tap the lock or settings icon next to the web address, set Microphone to Allow, then try again.'); allow.textContent=T('Try again'); allow.hidden=false; cancel.textContent=T('Close'); set('blocked'); }
+    else if(kind==='preview'){ askH.textContent=T('Talk to WYN in a new tab'); askP.textContent=T('This preview window can’t use your microphone. Open WYN’s voice in its own tab and talk there; you can come back here after.'); allow.textContent=T('Open voice in a new tab'); allow.hidden=false; cancel.textContent=T('Not now'); set('blocked'); }
+    else if(kind==='nomic'){ askH.textContent=T('No microphone found'); askP.textContent=T('Plug in or turn on a microphone, then try again.'); allow.textContent=T('Try again'); allow.hidden=false; cancel.textContent=T('Close'); set('blocked'); }
+    if(quiet) return;
     setTimeout(function(){ try{ (allow.hidden?cancel:allow).focus({preventScroll:true}); }catch(e){} },60);
   }
   function meter(){ cancelAnimationFrame(raf); (function tick(){ if(!convo){ go.style.setProperty('--lvl',0); return; }
@@ -792,7 +809,7 @@ window.WYN_AGENT = window.WYN_AGENT || { agentId: 'agent_5601m9bbfe9be028690hkqj
       var mod=await import(SDK), opts={
         connectionType:'webrtc',
         onConnect:function(){ t0=Date.now(); heard=false; set('connecting','Connected. WYN is about to speak…'); meter(); setTimeout(function(){ if(convo&&!heard){ heard=true; set('listening','Listening. Go ahead and ask.'); } },5000); },
-        onDisconnect:function(d){ var early=!heard&&(Date.now()-t0<6000); convo=null; muted=false; mute.setAttribute('aria-pressed','false'); mute.textContent='Mute'; cancelAnimationFrame(raf); go.style.setProperty('--lvl',0); set('idle', early?'WYN can’t talk right now. Please try again a little later.':'Conversation ended. Tap to talk again.'); },
+        onDisconnect:function(d){ var early=!heard&&(Date.now()-t0<6000); convo=null; muted=false; mute.setAttribute('aria-pressed','false'); mute.textContent=T('Mute'); cancelAnimationFrame(raf); go.style.setProperty('--lvl',0); set('idle', early?'WYN can’t talk right now. Please try again a little later.':'Conversation ended. Tap to talk again.'); },
         onError:function(m){ console.warn('[WYN agent]',m); },
         onModeChange:function(m){ if(m.mode==='speaking') heard=true; if(!convo) return; if(!heard&&m.mode!=='speaking') return; set(m.mode==='speaking'?'speaking':'listening', m.mode==='speaking'?'':(muted?'You’re muted.':'Listening…')); },
         onMessage:function(m){ if(m&&m.source==='ai') heard=true; if(m&&m.source==='ai'&&m.message) said.textContent=String(m.message).replace(/\[[^\]]*\]\s*/g,'').trim(); }
@@ -809,7 +826,10 @@ window.WYN_AGENT = window.WYN_AGENT || { agentId: 'agent_5601m9bbfe9be028690hkqj
     enable(); });
   cancel.addEventListener('click',function(){ set('idle',''); try{ go.focus({preventScroll:true}); }catch(e){} });
   mute.addEventListener('click',function(){ if(!convo) return; muted=!muted; try{ convo.setMicMuted(muted); }catch(e){}
-    mute.setAttribute('aria-pressed',String(muted)); mute.textContent=muted?'Unmute':'Mute'; if(sec.dataset.state==='listening') status.textContent=muted?'You’re muted.':'Listening…'; });
+    mute.setAttribute('aria-pressed',String(muted)); mute.textContent=T(muted?'Unmute':'Mute'); if(sec.dataset.state==='listening'){ lastMsg=muted?'You’re muted.':'Listening…'; status.textContent=T(lastMsg); } });
+  // language switch: redraw whatever this section is showing right now
+  window.addEventListener('wyn:lang',function(){ var st=sec.dataset.state; if(st==='ask'||st==='blocked') panel(mode,true); else set(st,lastMsg); mute.textContent=T(muted?'Unmute':'Mute'); });
+  mute.textContent=T('Mute'); set('idle','');
   end.addEventListener('click',stop);
   window.addEventListener('pagehide',function(){ if(convo) try{ convo.endSession(); }catch(e){} });
 })();
@@ -840,7 +860,8 @@ window.WYN_AGENT = window.WYN_AGENT || { agentId: 'agent_5601m9bbfe9be028690hkqj
   var LEAD_URL='https://www.wyntoday.com/_functions/lead';
   var f=document.getElementById('join-form'); if(!f) return;
   var msg=document.getElementById('join-msg'), go=document.getElementById('join-go');
-  function say(t,err){ msg.textContent=t; msg.className='msg'+(err?' err':''); }
+  var T=window.WYN_t||function(s){ return s; };
+  function say(t,err){ msg.textContent=T(t); msg.className='msg'+(err?' err':''); }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var el=f.elements, r=f.querySelector('input[name=role]:checked');
@@ -848,7 +869,7 @@ window.WYN_AGENT = window.WYN_AGENT || { agentId: 'agent_5601m9bbfe9be028690hkqj
     if(!d.name){ say('Please add your name.',1); el.name.focus(); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){ say('Please check your email address.',1); el.email.focus(); return; }
     if(d.phone && d.phone.replace(/\D/g,'').length<7){ say('Please check your phone number, or leave it blank.',1); el.phone.focus(); return; }
-    go.disabled=true; say('Sending\u2026');
+    go.disabled=true; say('Sending…');
     fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
       .then(function(res){ if(!res.ok) throw res.status; f.hidden=true; var dn=document.getElementById('join-done'); dn.hidden=false; dn.focus(); })
       .catch(function(){ go.disabled=false; say("That didn't go through. Please try again in a moment.",1); });

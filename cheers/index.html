@@ -57,7 +57,9 @@ label.f{display:grid;gap:6px;font-size:.85rem;font-weight:700}
 input[type=text],input[type=email],input[type=tel]{font:inherit;font-size:17px;color:var(--paper);background:var(--field);border:1px solid var(--line);border-radius:12px;min-height:52px;padding:0 14px;width:100%}
 input::placeholder{color:rgba(244,237,224,.35)}
 input:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
-.tip{font-size:.8rem;color:var(--muted);margin:-4px 0 2px}
+.tip{font-size:.88rem;color:var(--paper);margin:0;padding:10px 14px;border:1px solid rgba(227,192,122,.55);border-radius:12px;background:rgba(227,192,122,.1)}
+.tip b{color:var(--gold2)}
+#smsText{font-size:.7rem;opacity:.85}
 .checks{display:grid;gap:12px;margin-top:4px}
 .check{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:.86rem;color:rgba(244,237,224,.86);cursor:pointer}
 .check input{appearance:none;-webkit-appearance:none;margin:1px 0 0;width:24px;height:24px;border:1.5px solid var(--line);border-radius:7px;background:var(--field);display:grid;place-items:center;cursor:pointer}
@@ -163,21 +165,19 @@ button.go:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
         <div class="pours" id="pours"></div>
       </fieldset>
 
+      <p class="tip">&#x26A1; <b>Fast way:</b> tap <b>Name</b>, then tap your info in the bar above the keyboard. It fills all three.</p>
       <label class="f">Name<input type="text" name="name" id="name" autocomplete="name" autocapitalize="words" required maxlength="80" placeholder="First and last"></label>
       <label class="f">Email<input type="email" name="email" id="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required maxlength="120" placeholder="you@email.com"></label>
       <label class="f">Phone<input type="tel" name="tel" id="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="(215) 555-0123"></label>
-      <p class="tip">Tip: tap the suggestion above your keyboard to fill all three at once.</p>
-
+      
       <div class="checks">
-        <label class="check"><input type="checkbox" id="age" required><span><b>I'm 21 or older.</b> <small>The bartender may still ask for ID.</small></span></label>
-        <label class="check"><input type="checkbox" id="optEmail"><span><b>Email me</b> WYN news, launch updates and event invites. <small>Optional. Unsubscribe any time.</small></span></label>
-        <label class="check"><input type="checkbox" id="optSms"><span><b>Text me</b> WYN news and event invites at the number above. <small id="smsText">Optional, and not needed for your drink. By checking this box you agree to receive recurring marketing texts from WYN, which may be sent by automated means. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help.</small></span></label>
+        <label class="check"><input type="checkbox" id="optIn"><span><b>Keep me in the loop</b> with WYN news and invites by email and text. <small id="smsText">Optional, not needed for your drink. By checking this box you agree to receive recurring marketing emails and texts from WYN at the email and number above, which may be sent by automated means. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help.</small></span></label>
       </div>
 
       <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label>
       <button class="go" type="submit" id="go">Get my pass</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      <p class="fine">We only contact you in the ways you check above. Please drink responsibly.</p>
+      <p class="fine">We only contact you if you check the box. Please drink responsibly.</p>
     </form>
   </section>
 
@@ -325,12 +325,11 @@ window.POURS = POURS; window.FLOW = FLOW;
     if(name.length<2){ say('Please add your name.'); $('name').focus(); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ say('Please check your email address.'); $('email').focus(); return; }
     if(tel.replace(/\D/g,'').length<10){ say('Please check your phone number.'); $('tel').focus(); return; }
-    if(!$('age').checked){ say('Please confirm you\u2019re 21 or older.'); $('age').focus(); return; }
     var p=pourById(pick.value), now=new Date();
     var d={ name:name, email:email, phone:tel, role:'Wine party guest', website:$('website').value,
-      source:EVENT.source, event:EVENT.tag, pour:p.name, age21:true,
-      emailOptIn:$('optEmail').checked, smsOptIn:$('optSms').checked,
-      smsConsentText:$('optSms').checked?$('smsText').textContent:'', consentAt:now.toISOString(), page:location.href };
+      source:EVENT.source, event:EVENT.tag, pour:p.name, 
+      emailOptIn:$('optIn').checked, smsOptIn:$('optIn').checked,
+      smsConsentText:$('optIn').checked?$('smsText').textContent:'', consentAt:now.toISOString(), page:location.href };
     var st={ pour:p.id, first:name.split(/\s+/)[0], no:String(1000+Math.floor(Math.random()*9000)), at:now.getTime() };
     go.disabled=true; go.textContent='One sec\u2026';
     var done=false, finish=function(){ if(done) return; done=true; store(st); showPass(st); };

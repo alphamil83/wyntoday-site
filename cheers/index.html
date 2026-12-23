@@ -12,16 +12,15 @@
 :root{
   color-scheme:dark;
   --ink:#0d0b09; --paper:#f4ede0; --muted:#b9ad9a; --gold:#e0b04a;
-  --line:rgba(244,237,224,.2); --field:rgba(244,237,224,.06); --err:#f0a08a;
+  --line:rgba(244,237,224,.2); --field:rgba(13,11,9,.55); --err:#f0a08a;
   --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
   --body:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;
-  --c1:#e0b04a; --c2:#e7a1a8; --c3:#cfd6de;
+  --gold2:#e3c07a; --c1:#e0b04a; --c2:#e7a1a8; --c3:#cfd6de;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--ink)}
-body{color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(120% 60% at 50% -10%,rgba(224,176,74,.16),transparent 60%),var(--ink)}
-.wrap{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+body{color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;background:var(--ink)}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img:first-child{height:26px;width:auto}
@@ -31,6 +30,9 @@ body{color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.45;
 h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,10vw,2.9rem);line-height:.98;margin:.25em 0 .3em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--gold)}
 .lede{color:rgba(244,237,224,.74);margin:0 0 22px;text-wrap:pretty}
+/* flowing three-color background */
+#flow{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;
+  background:radial-gradient(60% 50% at 20% 20%,rgba(11,70,54,.9),transparent 70%),radial-gradient(60% 50% at 85% 55%,rgba(148,14,34,.8),transparent 70%),radial-gradient(60% 50% at 35% 95%,rgba(11,70,54,.6),transparent 70%),var(--ink)}
 /* bubbles */
 .fizz{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .fizz i{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;border:1px solid rgba(224,176,74,.45);animation:rise linear infinite}
@@ -42,12 +44,12 @@ legend{font-size:.85rem;font-weight:700;margin-bottom:10px;padding:0}
 .pours{display:grid;gap:10px}
 .pour{position:relative;display:block;cursor:pointer}
 .pour input{position:absolute;opacity:0;width:1px;height:1px}
-.pour .row{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--field);transition:border-color .2s,background .2s}
-.pour .dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),0 0 0 3px rgba(0,0,0,.2)}
+.pour .row{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--field);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s,background .2s}
+.pour .dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c) center/cover no-repeat;box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),0 0 0 2px var(--gold2)}
 .pour b{display:block;font-family:var(--display);font-size:1.08rem;font-weight:700;line-height:1.1}
 .pour small{color:var(--muted);font-size:.84rem}
-.pour input:checked+.row{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.pour input:checked+.row::after{content:"";margin-left:auto;width:22px;height:22px;flex:none;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316120c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.pour input:checked+.row{border-color:var(--gold2);background:color-mix(in srgb,var(--c) 70%,rgba(13,11,9,.6));box-shadow:0 0 0 1px var(--gold2)}
+.pour input:checked+.row::after{content:"";margin-left:auto;width:22px;height:22px;flex:none;border-radius:50%;background:var(--gold2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316120c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
 .pour input:focus-visible+.row{outline:2px solid var(--gold);outline-offset:2px}
 /* form */
 form{display:grid;gap:14px}
@@ -103,21 +105,25 @@ button.go:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 .sub{text-align:center;color:var(--muted);font-size:.86rem;margin:0}
 .after{margin-top:26px;text-align:center}
 .after a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--line);border-radius:99px;color:var(--paper);text-decoration:none;font-weight:700}
-.passcard.photo{color:#f4ede0;background:#0d0b09 var(--img) right center/cover no-repeat;min-height:min(620px,74vh)}
-.passcard.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.82) 0%,rgba(10,8,6,.35) 55%,rgba(10,8,6,0) 75%),linear-gradient(0deg,rgba(10,8,6,.85) 0%,rgba(10,8,6,0) 30%);pointer-events:none}
-.passcard.photo>*{z-index:1}
-.passcard.photo::before{z-index:2;opacity:.5}
-.passcard.photo .pc-top img{filter:drop-shadow(0 1px 6px rgba(0,0,0,.7))}
-.passcard.photo .pc-no{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.passcard.photo{color:#f6ecd6;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--c) 80%,#fff 8%),var(--c) 60%,color-mix(in srgb,var(--c) 75%,#000));
+  min-height:0;border:2px solid var(--gold2);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px color-mix(in srgb,var(--c) 60%,transparent)}
+.passcard.photo::before{opacity:.35}
+.passcard.photo .pc-top img{filter:none}
+.passcard.photo .pc-no{color:var(--gold2);opacity:1}
 .passcard.photo .pc-w{display:none}
-.passcard.photo .pc-name{color:var(--c);text-shadow:0 2px 18px rgba(0,0,0,.6)}
-.passcard.photo .pc-live{border-top-color:rgba(244,237,224,.4)}
-.passcard.photo .pc-pulse i{background:var(--c)}
-.passcard.photo .stamp{z-index:3}
+.pc-art{display:none}
+.passcard.photo .pc-art{display:block;position:relative;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin:14px 0 0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.passcard.photo .pc-label{margin:16px 0 2px;color:var(--gold2);opacity:.9}
+.passcard.photo .pc-name{color:var(--gold2);font-size:clamp(2.4rem,12vw,3.4rem)}
+.passcard.photo .pc-for{margin:6px 0 16px}
+.passcard.photo .pc-live{border-top-color:rgba(227,192,122,.5)}
+.passcard.photo .pc-pulse i{background:var(--gold2)}
+.passcard.photo .stamp{z-index:3;top:40%}
 @media (prefers-reduced-motion:reduce){.fizz{display:none}.passcard::before,.pc-w{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="flow" aria-hidden="true"></canvas>
 <div class="fizz" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top">
@@ -161,6 +167,7 @@ button.go:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
     <div class="passcard" id="card" role="img" aria-label="">
       <img class="pc-w" src="../wyn-w-white.png" alt="">
       <div class="pc-top"><img src="../wyn-w-white.png" alt="WYN"><span class="pc-no" id="pNo">No. 0000</span></div>
+      <img class="pc-art" id="pArt" alt="">
       <p class="pc-label">Pour one</p>
       <p class="pc-name" id="pName">Champagne</p>
       <p class="pc-for" id="pFor">for you</p>
@@ -183,13 +190,16 @@ button.go:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
    placed in the cheers/ folder, e.g. img:'pass-brut.jpg'. Leave it out
    and the pass is the plain color card.
    ========================================================================= */
-var EVENT = { label:'Tonight only', source:'WYN champagne party, Dec 23 2026', tag:'party-2026-12-23' };
+var EVENT = { label:'Eve Eve \u201926 \u00b7 Tonight only', source:'WYN Eve Eve 26 champagne party, Dec 23 2026', tag:'party-2026-12-23' };
+/* The three colors that flow in the page background (evergreen, red, black + gold glints) */
+var FLOW = ['#12704f', '#b8122c', '#0c0b0c'];
 var POURS = [
-  { id:'brut',  name:'Brut',      note:'Crisp and dry',     color:'#e0b04a' },
-  { id:'rose',  name:'Ros\u00e9', note:'Berries and bright', color:'#e7a1a8' },
-  { id:'sweet', name:'Demi-Sec',  note:'A little sweeter',  color:'#cfd6de' }
+  { id:'brut',  name:'Brut',      note:'Green pass',  color:'#0b4636', img:'pass-1.png' },
+  { id:'rose',  name:'Ros\u00e9', note:'Red pass',    color:'#940e22', img:'pass-2.png' },
+  { id:'sweet', name:'Demi-Sec',  note:'Black pass',  color:'#141214', img:'pass-3.png' }
 ];
 var LEAD_URL = 'https://www.wyntoday.com/_functions/lead';
+window.POURS = POURS; window.FLOW = FLOW;
 /* ======================================================================== */
 
 (function(){
@@ -210,7 +220,9 @@ var LEAD_URL = 'https://www.wyntoday.com/_functions/lead';
     var l=document.createElement('label'); l.className='pour'; l.style.setProperty('--c',p.color);
     l.innerHTML='<input type="radio" name="pour" value="'+p.id+'"><span class="row"><span class="dot"></span><span><b></b><small></small></span></span>';
     l.querySelector('b').textContent=p.name; l.querySelector('small').textContent=p.note;
+    if(p.img) l.querySelector('.dot').style.backgroundImage='url("'+p.img+'")';
     if(p.id===want) l.querySelector('input').checked=true;
+    l.querySelector('input').addEventListener('change',function(){ if(window.WYN_flowFocus) WYN_flowFocus(ix); });
     box.appendChild(l);
   });
   POURS.forEach(function(p){ if(p.img){ var im=new Image(); im.src=p.img; } }); // preload pass art
@@ -228,9 +240,10 @@ var LEAD_URL = 'https://www.wyntoday.com/_functions/lead';
   var clockT;
   function showPass(st){
     var p=pourById(st.pour)||POURS[0];
+    if(window.WYN_flowFocus) WYN_flowFocus(POURS.indexOf(p));
     $('signup').hidden=true; $('pass').hidden=false; window.scrollTo(0,0);
     var c=$('card'); c.style.setProperty('--c',p.color);
-    if(p.img){ c.classList.add('photo'); c.style.setProperty('--img','url("'+p.img+'")'); } else c.classList.remove('photo');
+    if(p.img){ c.classList.add('photo'); $('pArt').src=p.img; } else c.classList.remove('photo');
     $('pName').textContent=p.name; $('pFor').textContent='for '+st.first;
     $('pNo').textContent='No. '+st.no;
     c.setAttribute('aria-label','WYN pass number '+st.no+': one pour of '+p.name+' for '+st.first);
@@ -291,6 +304,66 @@ var LEAD_URL = 'https://www.wyntoday.com/_functions/lead';
     send(d).then(function(){ clearTimeout(slow); if(!done) finish(); else saveQ(queue().filter(function(x){ return x.consentAt!==d.consentAt; })); })
            .catch(function(){ clearTimeout(slow); if(!done){ var q=queue(); q.push(d); saveQ(q); finish(); } });
   });
+})();
+</script>
+
+<script>
+/* Flowing background: the three pour colors drift and blend like liquid.
+   Low-res WebGL (cheap on phones); falls back to the static CSS gradient. */
+(function(){
+  var cv=document.getElementById('flow'); if(!cv) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var gl=cv.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false});
+  if(!gl) return;
+  var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var fs=[
+  'precision mediump float;',
+  'uniform vec2 R;uniform float T;uniform vec3 C1,C2,C3;uniform vec3 W;const vec3 G=vec3(.89,.75,.48);',
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
+  ' return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+  'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+  'void main(){',
+  ' vec2 uv=gl_FragCoord.xy/R;vec2 p=uv*vec2(R.x/R.y,1.)*1.6;float t=T*.14;',
+  ' vec2 q=vec2(fbm(p+vec2(0.,t)),fbm(p+vec2(5.2,1.3)-t));',
+  ' vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.3),fbm(p+3.*q+vec2(8.3,2.8)-t*1.1));',
+  ' float a=fbm(p+3.5*r);',
+  ' vec3 w=W*vec3(smoothstep(.15,.85,a),smoothstep(.15,.85,r.x),smoothstep(.1,.9,r.y));',
+  ' w=pow(w,vec3(2.2));w/=max(w.x+w.y+w.z,1e-3);',
+  ' vec3 col=C1*w.x+C2*w.y+C3*w.z;',
+  ' float glow=.55+.45*smoothstep(.2,.9,a*a*1.6);',
+  ' col*=glow*.9;',
+  ' col+=G*smoothstep(.62,.9,a)*smoothstep(.45,.8,r.x)*.22;',
+  ' float v=smoothstep(1.25,.25,length(uv-vec2(.5,.45))*1.2);col*=mix(.45,1.,v);',
+  ' gl_FragColor=vec4(col+vec3(.02,.016,.012),1.);}'
+  ].join('\n');
+  function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;}
+  var v=sh(gl.VERTEX_SHADER,vs), f=sh(gl.FRAGMENT_SHADER,fs); if(!v||!f) return;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  var U={};['R','T','C1','C2','C3','W'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k);});
+  function rgb(hex){var x=parseInt(hex.slice(1),16);return [(x>>16&255)/255,(x>>8&255)/255,(x&255)/255];}
+  var cols=(window.FLOW||(window.POURS||[]).map(function(p){return p.color;})).map(rgb);
+  while(cols.length<3) cols.push([.88,.69,.29]);
+  gl.uniform3fv(U.C1,cols[0]);gl.uniform3fv(U.C2,cols[1]);gl.uniform3fv(U.C3,cols[2]);
+  // weights ease toward the picked pour (WYN_flowFocus(i)), or all equal
+  var W=[1,1,1], Wt=[1,1,1];
+  window.WYN_flowFocus=function(i){ Wt = i==null ? [1,1,1] : [i===0?1.6:.75, i===1?1.6:.75, i===2?1.6:.75]; };
+  var SCALE=.33; // render at a third of the screen size; the blur hides it
+  function size(){var w=Math.max(2,Math.round(innerWidth*SCALE)),h=Math.max(2,Math.round(innerHeight*SCALE));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}gl.uniform2f(U.R,w,h);}
+  size(); addEventListener('resize',size);
+  cv.style.background='#0d0b09'; cv.style.filter='blur(6px) saturate(1.15)'; cv.style.transform='scale(1.04)';
+  var t0=performance.now(), raf=0;
+  function frame(now){
+    for(var k=0;k<3;k++) W[k]+=(Wt[k]-W[k])*.03;
+    gl.uniform3fv(U.W,W); gl.uniform1f(U.T,(now-t0)/1000);
+    gl.drawArrays(gl.TRIANGLES,0,3); raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) cancelAnimationFrame(raf); else raf=requestAnimationFrame(frame); });
 })();
 </script>
 </body>

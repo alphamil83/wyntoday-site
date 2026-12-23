@@ -119,6 +119,21 @@ button.go:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 .passcard.photo .pc-live{border-top-color:rgba(227,192,122,.5)}
 .passcard.photo .pc-pulse i{background:var(--gold2)}
 .passcard.photo .stamp{z-index:3;top:40%}
+/* cocktail menu (info only) */
+.menu{margin-top:30px;padding:20px 18px 18px;border:1px solid rgba(227,192,122,.45);border-radius:20px;background:rgba(13,11,9,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:center}
+.menu .eyebrow{display:block}
+.menu h2{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.1;margin:6px 0 2px}
+.menu .mk{color:var(--muted);font-size:.86rem;margin:0 0 6px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{padding:14px 0;border-top:1px solid rgba(244,237,224,.12)}
+.menu li:first-child{border-top:1px solid rgba(227,192,122,.35)}
+.menu h3{font-family:var(--display);font-weight:800;font-size:1.1rem;margin:0 0 4px}
+.menu h3.r{color:#f06a7e}.menu h3.g{color:#5fc48f}
+.menu .sub2{display:block;color:var(--muted);font-size:.8rem;font-weight:600;margin:-2px 0 4px}
+.menu p{margin:0;font-size:.9rem;color:rgba(244,237,224,.85);text-wrap:pretty}
+.menu .bye{border-top:1px solid rgba(227,192,122,.35);padding-top:14px;margin-top:2px}
+.menu .bye b{font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--gold2)}
+.menu .bye small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.fizz{display:none}.passcard::before,.pc-w{animation:none}}
 </style>
 </head>
@@ -178,6 +193,18 @@ button.go:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
     <p class="show" id="show">Show this to the bartender</p>
     <p class="sub" id="sub">Bartender: press and hold the pass to mark it poured.</p>
     <div class="after"><a href="https://www.wyntoday.com/?site=1" target="_top">See what WYN is about</a></div>
+  </section>
+  <!-- Also at the bar: info only, no pass needed -->
+  <section class="menu" id="menu" aria-labelledby="menu-h">
+    <span class="eyebrow">Also at the bar tonight</span>
+    <h2 id="menu-h">A Very Panda Christmas &#x1F43C;</h2>
+    <p class="mk">Signature holiday cocktails. Ask the bartender.</p>
+    <ul>
+      <li><h3 class="r">&#x1F43C; The Panda Drop</h3><p>A touch of Tito&rsquo;s, a kiss of lemon, a little sweetness and a signature black shimmer. Naughty never looked so nice.</p></li>
+      <li><h3 class="g">&#x1F48B; Mistletoe Margarita</h3><p>A little silver tequila, a hint of cranberry, a splash of pineapple pur&eacute;e and a kiss of citrus. Pucker up, buttercup!</p></li>
+      <li><h3 class="r">&#x1F385; Santa&rsquo;s Long Night</h3><span class="sub2">Holiday Long Island</span><p>Five spirits, a little sweet, a little sour and a splash of holiday mischief. Even Santa might need a designated driver.</p></li>
+    </ul>
+    <div class="bye"><b>&#x1F942; Sip, Sparkle &amp; Be Merry!</b><small>What happens at Eve Eve stays at Eve Eve.</small></div>
   </section>
   </main>
 </div>
